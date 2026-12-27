@@ -17,7 +17,7 @@ from google.genai import types
 
 # ============ НАСТРОЙКИ ============
 TELEGRAM_TOKEN = "9098781299:AAGd8sXHMGzOoTuOUVctffyTzXYHu4-ZtuA"
-GEMINI_KEY = "AQ.Ab8RN6LB226fXToLSS7o-ixdfxHslij-sTPcktqZj36FfYj-yA"
+GEMINI_KEY = "AQ.Ab8RN6JLop_u8rV1jX4V5sex-3tM60gpet_k8plGvelNWzQ6jQ"
 
 MODEL_LIST = [
     "gemini-3.5-flash",
