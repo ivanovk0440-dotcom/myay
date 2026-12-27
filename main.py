@@ -16,8 +16,21 @@ from google import genai
 from google.genai import types
 
 # ============ НАСТРОЙКИ ============
-TELEGRAM_TOKEN = "9098781299:AAGd8sXHMGzOoTuOUVctffyTzXYHu4-ZtuA"
-GEMINI_KEY = "AQ.Ab8RN6JLop_u8rV1jX4V5sex-3tM60gpet_k8plGvelNWzQ6jQ"
+import os
+
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
+GEMINI_KEY = os.getenv("GEMINI_API_KEY")
+
+if not TELEGRAM_TOKEN:
+    raise RuntimeError("Не задан TELEGRAM_TOKEN")
+
+if not GEMINI_KEY:
+    raise RuntimeError("Не задан GEMINI_API_KEY")
+
+client = genai.Client(
+    api_key=GEMINI_KEY,
+    http_options=types.HttpOptions(timeout=30_000),
+)
 
 MODEL_LIST = [
     "gemini-3.5-flash",
