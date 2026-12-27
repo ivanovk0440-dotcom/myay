@@ -58,6 +58,7 @@ MAX_ROLE = """
 # ============ СОСТОЯНИЕ ============
 client = genai.Client(
     api_key=GEMINI_KEY,
+    vertexai=False,   # принудительно используем Gemini Developer API, а не Vertex AI
     http_options=types.HttpOptions(timeout=30_000),
 )
 
